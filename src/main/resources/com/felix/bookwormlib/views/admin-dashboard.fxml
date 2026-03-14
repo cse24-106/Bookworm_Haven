@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.felix.bookwormlib.controllers.AdminDashboardController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <BorderPane layoutX="127.0" layoutY="114.0" prefHeight="600.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="52.0" prefWidth="1100.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane prefHeight="58.0" prefWidth="209.0">
+                           <children>
+                              <Label layoutX="3.0" layoutY="3.0" prefHeight="54.0" prefWidth="215.0" text="Bookworm Haven Book Store" textAlignment="CENTER" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </AnchorPane>
+                        <Label layoutX="676.0" layoutY="20.0" text="Welcome">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="Admin_names" layoutX="742.0" layoutY="20.0" text="Mark Padilla">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="381.0" layoutY="15.0" text="Admin Dashboard">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="Date" layoutX="882.0" layoutY="20.0" text="DD:MM:YYYY" />
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="565.0" prefWidth="214.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <Label layoutX="26.0" layoutY="112.0" text="ID" />
+                        <Label fx:id="nav_AdminID" layoutX="107.0" layoutY="112.0" text="1" />
+                        <Label layoutX="26.0" layoutY="136.0" text="Email" />
+                        <Label fx:id="nav_Adminusername" layoutX="107.0" layoutY="136.0" text="mpadilla" />
+                        <Line endX="100.0" layoutX="107.0" layoutY="177.0" startX="-100.0" strokeWidth="2.0" />
+                        <Button fx:id="ExitApplication" layoutX="19.0" layoutY="489.0" mnemonicParsing="false" onAction="#exitApplication" prefHeight="38.0" prefWidth="181.0" text="Exit Application" />
+                        <VBox layoutX="19.0" layoutY="183.0" prefHeight="288.0" prefWidth="182.0" spacing="15.0">
+                           <children>
+                              <Button fx:id="nav_Dashboard_btn" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#showDashboard" prefHeight="38.0" prefWidth="186.0" text="Dashboard" />
+                              <Button fx:id="nav_Searchbook_btn" mnemonicParsing="false" onAction="#showSearchBook" prefHeight="38.0" prefWidth="186.0" text="Search for a Book" />
+                              <Button fx:id="nav_Addbook_btn" mnemonicParsing="false" onAction="#showAddbook" prefHeight="38.0" prefWidth="186.0" text="Add or Edit a Book" />
+                              <Button fx:id="nav_Booksales_btn" mnemonicParsing="false" onAction="#showBooksales" prefHeight="38.0" prefWidth="186.0" text="Book sales" />
+                              <Button fx:id="SearchandEditusersform_btn" mnemonicParsing="false" onAction="#showEdituser" prefHeight="38.0" prefWidth="186.0" text="Add or Edit a User" />
+                              <Button fx:id="nav_Viewprofile_btn" layoutX="10.0" layoutY="278.0" mnemonicParsing="false" onAction="#showViewprofile" prefHeight="38.0" prefWidth="186.0" text="View Profile" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane fx:id="AdminDashboardform" layoutX="1.0" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <AnchorPane layoutX="-1.0" prefHeight="253.0" prefWidth="879.0" style="-fx-border-color: blue;">
+                                 <children>
+                                    <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="230.0" prefWidth="410.0">
+                                       <children>
+                                          <Label layoutX="1.0" text="Books">
+                                             <font>
+                                                <Font name="System Bold" size="12.0" />
+                                             </font>
+                                          </Label>
+                                          <ScrollPane layoutX="2.0" layoutY="18.0" prefHeight="210.0" prefWidth="406.0">
+                                            <content>
+                                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="298.0" prefWidth="476.0">
+                                                   <children>
+                                                      <TableView fx:id="AdminDashboardform_books_table" layoutY="-0.8" prefHeight="298.0" prefWidth="458.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="18.0" AnchorPane.topAnchor="0.0">
+                                                        <columns>
+                                                          <TableColumn fx:id="col_title" prefWidth="99.20001602172852" text="Title" />
+                                                            <TableColumn fx:id="col_isbn" prefWidth="52.79998779296875" text="ISBN" />
+                                                            <TableColumn fx:id="col_author" prefWidth="72.00001525878906" text="Author" />
+                                                            <TableColumn fx:id="col_genre" prefWidth="56.80000305175781" text="Genre" />
+                                                            <TableColumn fx:id="col_price" prefWidth="55.199951171875" text="Price" />
+                                                           <TableColumn fx:id="col_available" prefWidth="79.19989013671875" text="Available" />
+                                                        </columns>
+                                                      </TableView>
+                                                   </children>
+                                              </AnchorPane>
+                                            </content>
+                                          </ScrollPane>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane layoutX="454.0" layoutY="14.0" prefHeight="230.0" prefWidth="410.0">
+                                       <children>
+                                          <Label layoutX="1.0" layoutY="-3.0" text="Customer Details">
+                                             <font>
+                                                <Font name="System Bold" size="12.0" />
+                                             </font>
+                                          </Label>
+                                          <ScrollPane layoutX="2.0" layoutY="14.0" prefHeight="210.0" prefWidth="406.0">
+                                             <content>
+                                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="298.0" prefWidth="568.0">
+                                                   <children>
+                                                      <TableView fx:id="AdminDashboardform_customerdetails_table" layoutY="-0.8" prefHeight="298.0" prefWidth="632.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-33.0" AnchorPane.topAnchor="0.0">
+                                                         <columns>
+                                                            <TableColumn fx:id="Customerdetails_table_ID" prefWidth="27.200010299682617" text="ID" />
+                                                            <TableColumn fx:id="Customerdetails_table_Names" prefWidth="159.9999656677246" text="Names" />
+                                                            <TableColumn fx:id="Customerdetails_table_Email" prefWidth="159.9999656677246" text="Email" />
+                                                            <TableColumn fx:id="Customerdetails_table_Address" prefWidth="90.39997863769531" text="Address" />
+                                                            <TableColumn fx:id="Customerdetails_table_Password" prefWidth="72.800048828125" text="Password" />
+                                                            <TableColumn fx:id="Customerdetails_table_Admin" prefWidth="81.599853515625" text="Admin" />
+                                                         </columns>
+                                                      </TableView>
+                                                   </children>
+                                                </AnchorPane>
+                                             </content>
+                                          </ScrollPane>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="-1.0" layoutY="270.0" prefHeight="257.0" prefWidth="879.0" style="-fx-border-color: blue;">
+                                 <children>
+                                    <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="230.0" prefWidth="410.0">
+                                       <children>
+                                          <Label text="Book Sales">
+                                             <font>
+                                                <Font name="System Bold" size="12.0" />
+                                             </font></Label>
+                                          <ScrollPane layoutX="1.0" layoutY="16.0" prefHeight="212.0" prefWidth="406.0">
+                                            <content>
+                                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="266.0" prefWidth="389.0">
+                                                   <children>
+                                                      <TableView fx:id="AdminDashboardform_booksales_table" layoutX="-32.0" prefHeight="200.0" prefWidth="406.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                         <columns>
+                                                            <TableColumn prefWidth="34.40003776550293" text="ID" />
+                                                            <TableColumn prefWidth="125.59998321533203" text="Title" />
+                                                            <TableColumn prefWidth="66.4000244140625" text="ISBN" />
+                                                            <TableColumn prefWidth="144.0" text="Customer name" />
+                                                            <TableColumn prefWidth="64.79998779296875" text="Price" />
+                                                         </columns>
+                                                      </TableView>
+                                                   </children>
+                                                </AnchorPane>
+                                            </content>
+                                          </ScrollPane>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane fx:id="AdminDashboardform_Adminprofile" layoutX="454.0" layoutY="14.0" prefHeight="230.0" prefWidth="410.0">
+                                       <children>
+                                          <Label layoutX="6.0" layoutY="5.0" text="Profile">
+                                             <font>
+                                                <Font name="System Bold" size="12.0" />
+                                             </font></Label>
+                                          <GridPane layoutX="108.0" layoutY="34.0" prefHeight="162.0" prefWidth="194.0">
+                                            <columnConstraints>
+                                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                            </rowConstraints>
+                                             <children>
+                                                <Label text="ID:" />
+                                                <Label fx:id="AdminDashboardform_Adminprofile_AdminID" text="1" GridPane.columnIndex="1" />
+                                                <Label layoutX="10.0" layoutY="16.0" text="Name:" GridPane.rowIndex="1" />
+                                                <Label layoutX="10.0" layoutY="47.0" text="Email" GridPane.rowIndex="2" />
+                                                <Label fx:id="AdminDashboardform_Adminprofile_Name" layoutX="10.0" layoutY="38.0" text="Mark Padilla" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label fx:id="AdminDashboardform_Adminprofile_Username" layoutX="107.0" layoutY="38.0" text="mpadilla" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <Label layoutX="10.0" layoutY="87.0" text="Address:" GridPane.rowIndex="3" />
+                                                <Label fx:id="AdminDashboardform_Adminprofile_address" layoutX="107.0" layoutY="87.0" text="001" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                             </children>
+                                          </GridPane>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="SearchForABookform" prefHeight="513.0" prefWidth="858.0" visible="false">
+                           <children>
+                              <AnchorPane fx:id="AdminSearchForABook" layoutX="6.0" layoutY="3.0" prefHeight="498.0" prefWidth="842.0">
+                                 <children>
+                                    <Label layoutX="4.0" layoutY="14.0" text="Search for a Book">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ScrollPane layoutX="4.0" layoutY="44.0" prefHeight="453.0" prefWidth="832.0">
+                                       <content>
+                                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="468.0" prefWidth="833.0">
+                                             <children>
+                                                <TableView fx:id="SearchForABookform_Searchedbooks" layoutX="-286.0" layoutY="-126.0" prefHeight="468.0" prefWidth="825.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="0.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="SearchForABookform_table_title" prefWidth="256.7999294400215" text="Title" />
+                                                      <TableColumn fx:id="SearchForABookform_table_ISBN" minWidth="8.800048828125" prefWidth="111.19992065429688" text="ISBN" />
+                                                      <TableColumn fx:id="SearchForABookform_table_author" prefWidth="123.20001220703125" text="Author" />
+                                                      <TableColumn fx:id="SearchForABookform_table_genre" minWidth="8.800048828125" prefWidth="137.60003662109375" text="Genre" />
+                                                      <TableColumn fx:id="SearchForABookform_table_price" prefWidth="129.5999755859375" text="Price (P)" />
+                                                      <TableColumn fx:id="SearchForABookform_table_available" prefWidth="79.19989013671875" text="Available" />
+                                                   </columns>
+                                                </TableView>
+                                             </children>
+                                          </AnchorPane>
+                                       </content>
+                                    </ScrollPane>
+                                    <TextField fx:id="SearchForABookform_Searchbook_txtarea" layoutX="135.0" layoutY="11.0" promptText="Title, ISBN, or Author" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="AddNewBookform" prefHeight="513.0" prefWidth="858.0" visible="false">
+                           <children>
+                              <AnchorPane layoutX="6.0" layoutY="3.0" prefHeight="498.0" prefWidth="842.0">
+                                 <children>
+                                    <ScrollPane layoutX="334.0" layoutY="4.0" prefHeight="494.0" prefWidth="502.0">
+                                       <content>
+                                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="496.0" prefWidth="588.0">
+                                             <children>
+                                                <TableView fx:id="AddNewBookform_table" layoutX="-286.0" layoutY="-126.0" prefHeight="496.0" prefWidth="589.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-1.0" AnchorPane.topAnchor="0.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="AddNewBookform_table_title" prefWidth="195.46670228242874" text="Title" />
+                                                      <TableColumn fx:id="AddNewBookform_table_isbn" minWidth="8.800048828125" prefWidth="69.86669921875" text="ISBN" />
+                                                      <TableColumn fx:id="AddNewBookform_table_author" prefWidth="112.26666259765625" text="Author" />
+                                                      <TableColumn fx:id="AddNewBookform_table_genre" minWidth="8.800048828125" prefWidth="132.80006408691406" text="Genre" />
+                                                      <TableColumn fx:id="AddNewBookform_table_price" prefWidth="77.333251953125" text="Price (P)" />
+                                                      <TableColumn fx:id="AddNewBookform_table_available" prefWidth="77.333251953125" text="Available" />
+                                                   </columns>
+                                                </TableView>
+                                             </children>
+                                          </AnchorPane>
+                                       </content>
+                                    </ScrollPane>
+                                    <GridPane layoutX="14.0" layoutY="118.0" prefHeight="238.0" prefWidth="291.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Button fx:id="AddNewBookform_reset_btn" mnemonicParsing="false" prefHeight="42.0" prefWidth="129.0" text="Reset" GridPane.rowIndex="5" />
+                                          <Label layoutX="10.0" layoutY="20.0" text="Genre" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AddNewBookform_genrre_txtarea" layoutX="156.0" layoutY="17.0" promptText="Genre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label layoutX="10.0" layoutY="101.0" text="Title">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label layoutX="10.0" layoutY="101.0" text="ISBN" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AddNewBookform_isbn_txtarea" layoutX="156.0" layoutY="98.0" promptText="ISBN" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label layoutX="10.0" layoutY="20.0" text="Price" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AddNewBookform_price_txtarea" layoutX="156.0" layoutY="14.0" promptText="Price" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                          <Label layoutX="10.0" layoutY="162.0" text="Author" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AddNewBookform_title_txtarea" layoutX="156.0" layoutY="159.0" promptText="Title" GridPane.columnIndex="1" />
+                                          <Button fx:id="AddNewBookform_submit_btn" mnemonicParsing="false" prefHeight="38.0" prefWidth="186.0" text="Submit" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                          <TextField fx:id="AddNewBookform_author_txtarea" promptText="Author" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                       </children>
+                                    </GridPane>
+                                    <Label layoutX="14.0" layoutY="11.0" text="Add new book">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="BookSalesform" layoutX="10.0" layoutY="10.0" prefHeight="513.0" prefWidth="858.0" visible="false">
+                           <children>
+                              <AnchorPane fx:id="AdminSearchForABook1" layoutX="6.0" layoutY="3.0" prefHeight="498.0" prefWidth="842.0">
+                                 <children>
+                                    <Label layoutX="4.0" layoutY="14.0" text="Book sales">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ScrollPane layoutX="4.0" layoutY="44.0" prefHeight="453.0" prefWidth="832.0">
+                                       <content>
+                                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="468.0" prefWidth="833.0">
+                                             <children>
+                                                <TableView fx:id="Booksales" layoutX="-286.0" layoutY="-126.0" prefHeight="468.0" prefWidth="825.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="0.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="booksalesform_table_date" prefWidth="108.00007897615433" text="Date" />
+                                                      <TableColumn fx:id="booksalesform_table_title" prefWidth="323.2000274658203" text="Title" />
+                                                      <TableColumn fx:id="booksalesform_table_isbn" minWidth="8.800048828125" prefWidth="107.199951171875" text="ISBN" />
+                                                      <TableColumn fx:id="booksalesform_table_author" prefWidth="133.5997314453125" text="Author" />
+                                                      <TableColumn fx:id="booksalesform_table_genre" minWidth="8.800048828125" prefWidth="94.39999389648438" text="Genre" />
+                                                      <TableColumn fx:id="booksalesform_table_price" prefWidth="56.00001220703132" text="Price (P)" />
+                                                      <TableColumn fx:id="booksalesform_table_available" prefWidth="56.00001220703132" text="Available" />
+                                                   </columns>
+                                                </TableView>
+                                             </children>
+                                          </AnchorPane>
+                                       </content>
+                                    </ScrollPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="SearchandEditusersform" layoutX="10.0" layoutY="10.0" prefHeight="513.0" prefWidth="858.0" visible="false">
+                           <children>
+                              <AnchorPane layoutX="6.0" layoutY="3.0" prefHeight="498.0" prefWidth="842.0">
+                                 <children>
+                                    <GridPane layoutX="26.0" layoutY="120.0" prefHeight="257.0" prefWidth="291.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Button fx:id="SearchandEditusersform_reset_btn" mnemonicParsing="false" prefHeight="30.0" prefWidth="116.0" text="Reset" GridPane.rowIndex="5" />
+                                          <Label layoutX="10.0" layoutY="20.0" text="Address" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="SearchandEditusersform_address" layoutX="156.0" layoutY="17.0" promptText="Address" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label layoutX="10.0" layoutY="101.0" text="Names">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="SearchandEditusersform_name" layoutX="156.0" layoutY="17.0" promptText="Name" GridPane.columnIndex="1" />
+                                          <Label layoutX="10.0" layoutY="101.0" text="Password" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="SearchandEditusersform_password" layoutX="156.0" layoutY="98.0" promptText="Password" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <Button fx:id="SearchandEditusersform_addnewuser_btn" layoutX="10.0" layoutY="190.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="116.0" text="Add New User" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                          <Label layoutX="10.0" layoutY="28.0" text="Email" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="SearchandEditusersform_email" layoutX="156.0" layoutY="19.0" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label layoutX="10.0" layoutY="152.0" text="Is Admin" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <CheckBox fx:id="SearchandEditusersform_isAdmin" layoutX="156.0" layoutY="124.0" text="Is Admin?" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                       </children>
+                                    </GridPane>
+                                    <Label layoutX="14.0" layoutY="11.0" text="Search and Edit Users">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ScrollPane layoutX="350.0" layoutY="7.0" prefHeight="486.0" prefWidth="485.0">
+                                      <content>
+                                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="476.0" prefWidth="658.0">
+                                             <children>
+                                                <TableView fx:id="SearchandEditusersform_table" prefHeight="478.0" prefWidth="657.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="SearchandEditusersform_table_ID" prefWidth="27.200010299682617" text="ID" />
+                                                      <TableColumn fx:id="SearchandEditusersform_table_names" prefWidth="159.9999656677246" text="Names" />
+                                                      <TableColumn fx:id="SearchandEditusersform_table_email" prefWidth="159.9999656677246" text="Email" />
+                                                      <TableColumn fx:id="SearchandEditusersform_table_address" prefWidth="90.39997863769531" text="Address" />
+                                                      <TableColumn fx:id="SearchandEditusersform_table_password" prefWidth="94.40008544921875" text="Password" />
+                                                      <TableColumn fx:id="SearchandEditusersform_table_Admin" prefWidth="94.40008544921875" text="Admin" />
+                                                   </columns>
+                                                </TableView>
+                                             </children>
+                                          </AnchorPane>
+                                      </content>
+                                    </ScrollPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="AdminProfileform" prefHeight="513.0" prefWidth="858.0" visible="false">
+                           <children>
+                              <AnchorPane layoutX="6.0" layoutY="3.0" prefHeight="498.0" prefWidth="842.0" AnchorPane.bottomAnchor="12.000000000000057" AnchorPane.leftAnchor="6.0" AnchorPane.rightAnchor="9.600000000000023" AnchorPane.topAnchor="3.0">
+                                 <children>
+                                    <GridPane layoutX="275.0" layoutY="118.0" prefHeight="178.0" prefWidth="291.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Address" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AdminProfileform_address_txtarea" promptText="Address" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label layoutX="10.0" layoutY="45.0" text="Name" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="AdminProfileform_name_txtarea" layoutX="156.0" layoutY="43.0" promptText="Name" text="Mark Padilla" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label layoutX="10.0" layoutY="64.0" text="Password" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label layoutX="10.0" layoutY="55.0" text="ID">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="AdminProfileform_adminID" text="01" GridPane.columnIndex="1" />
+                                          <TextField fx:id="AdminProfileform_password_txtarea" layoutX="156.0" layoutY="88.0" promptText="Password" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                       </children>
+                                    </GridPane>
+                                    <Button fx:id="AdminProfileform_save_btn" layoutX="421.0" layoutY="332.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="124.0" text="Save" />
+                                    <Button fx:id="AdminProfileform_addnewadmin_btn" layoutX="275.0" layoutY="332.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="124.0" text="Add new Admin" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

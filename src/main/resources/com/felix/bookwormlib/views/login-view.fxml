@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="300" prefWidth="400" spacing="10" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.felix.bookwormlib.controllers.LoginController">
+
+   <Label prefHeight="72.0" prefWidth="400.0" style="-fx-font-size: 24; -fx-font-weight: bold;" text="Welcome to BookWorm Library System" textAlignment="CENTER" wrapText="true" />
+   <Text style="-fx-font-size: 16;" text="Please log in" />
+
+   <VBox spacing="5" style="-fx-padding: 20 0 0 0;">
+      <TextField fx:id="txtUsername" promptText="Email">
+         <VBox.margin>
+            <Insets left="20.0" right="20.0" />
+         </VBox.margin></TextField>
+      <PasswordField fx:id="txtPassword" onAction="#handlePasswordEnter" prefWidth="347.0" promptText="Password">
+         <VBox.margin>
+            <Insets left="20.0" right="20.0" />
+         </VBox.margin></PasswordField>
+   </VBox>
+
+   <Button fx:id="loginButton" defaultButton="true" onAction="#handleLogin" style="-fx-font-size: 14; -fx-pref-width: 100;" text="Login" />
+
+   <Text fx:id="errorMessage" fill="RED" style="-fx-font-size: 12;" visible="false" />
+
+   <VBox.margin>
+      <Insets bottom="20" top="20" />
+   </VBox.margin>
+</VBox>

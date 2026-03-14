@@ -1,0 +1,9 @@
+1099068742890;Java Programming;Jon Green;Programming;10.50;true
+1234587613450;The Great Gatsby;F. Scott Fitzgerald;Fiction;12.99;true
+9780393970128;Dracula;Bram Stoker;Classic;15.40;false
+9780753453803;Treasure Island;Robert Louis Stevenson;Adventure;18.20;true
+9780141439570;The Picture of Dorian Gray;Oscar Wilde;Horror;12.30;true
+9780842307680;The Enchanted Barn;Grace Livingston Hill;Romance;10.90;false
+9780803576;Classroom;Bushra Velasquez;Science;20.60;true
+97807216883;The science of supecars;Bernad Lake;Automotive;17.25;true
+85856476;Cars;James Hammond;Automotive;30.50;true
